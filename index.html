@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>回到民國做老蔣 · 烽火群英</title></head>
+<body style="margin:0;background:#10273e;color:#f0d48a;font-family:serif"><p id="loading" style="padding:24px">正在載入完整遊戲…若直接以 file:// 開啟，請先執行 build.py 還原單文件版。</p>
+<script>
+const files=["game/part01.js", "game/part02.js", "game/part03.js", "game/part04.js", "game/part05.js", "game/part06.js", "game/part07.js", "game/part08.js"];
+Promise.all(files.map(path=>fetch(path).then(r=>{if(!r.ok)throw new Error(path);return r.text()}))).then(parts=>{
+ const html=parts.map(t=>JSON.parse(t.trim().slice('document.write('.length,-2))).join('');
+ document.open();document.write(html);document.close();
+}).catch(e=>{document.getElementById('loading').textContent='載入失敗：'+e.message+'。請執行 build.py 生成單文件版。';});
+</script></body></html>
