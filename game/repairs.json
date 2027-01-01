@@ -1,27 +1,56 @@
 [
   {
     "part": 3,
-    "find": "  let seed=0; for(const ch of g.id) seed=(seed*31+ch.charCodeAt(0)))>>>0;\n",
-    "replace": "  let seed=0; for(const ch of g.id) seed=(seed*31+ch.charCodeAt(0))>>>0;\n"
+    "type": "replace",
+    "find": "charCodeAt(0)))>>>0",
+    "replace": "charCodeAt(0))>>>0"
   },
   {
     "part": 4,
-    "find": "      <path d=\"M18 40 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 z\" fill=\"#97855e\" stroke=\"#6f5d38\" stroke-width=\"1\"/>\n",
-    "replace": "      <path d=\"M18 40 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 h8 v-6 h8 v6 z\" fill=\"#97855e\" stroke=\"#6f5d38\" stroke-width=\"1\"/>\n"
+    "type": "repeat_line",
+    "markers": [
+      "M18 40 h8",
+      "#97855e"
+    ],
+    "prefix": "      <path d=\"M18 40 ",
+    "unit": "h8 v-6 h8 v6 ",
+    "count": 8,
+    "suffix": "z\" fill=\"#97855e\" stroke=\"#6f5d38\" stroke-width=\"1\"/>\n"
   },
   {
     "part": 5,
-    "find": "    <path d=\"M0 74 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 Z\" fill=\"#8a7a55\"/>\n",
-    "replace": "    <path d=\"M0 74 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 h14 v-7 h12 v7 Z\" fill=\"#8a7a55\"/>\n"
+    "type": "repeat_line",
+    "markers": [
+      "M0 74 h14",
+      "#8a7a55"
+    ],
+    "prefix": "    <path d=\"M0 74 ",
+    "unit": "h14 v-7 h12 v7 ",
+    "count": 11,
+    "suffix": "Z\" fill=\"#8a7a55\"/>\n"
   },
   {
     "part": 6,
-    "find": "    <path d=\"M0 82 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 Z\" fill=\"#9a8a66\"/>\n",
-    "replace": "    <path d=\"M0 82 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 Z\" fill=\"#9a8a66\"/>\n"
+    "type": "repeat_line",
+    "markers": [
+      "M0 82 h12",
+      "#9a8a66"
+    ],
+    "prefix": "    <path d=\"M0 82 ",
+    "unit": "h12 v-6 h10 v6 ",
+    "count": 13,
+    "suffix": "Z\" fill=\"#9a8a66\"/>\n"
   },
   {
     "part": 6,
-    "find": "    <path d=\"M0 84 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 Z\" fill=\"#9a8a66\"/>\n",
-    "replace": "    <path d=\"M0 84 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 h12 v-6 h10 v6 Z\" fill=\"#9a8a66\"/>\n"
+    "type": "repeat_line",
+    "markers": [
+      "M0 84 h12",
+      "#9a8a66"
+    ],
+    "prefix": "    <path d=\"M0 84 ",
+    "unit": "h12 v-6 h10 v6 ",
+    "count": 13,
+    "suffix": "Z\" fill=\"#9a8a66\"/>\n"
   }
 ]
