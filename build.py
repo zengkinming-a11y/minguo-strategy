@@ -13,11 +13,20 @@ for number, path in enumerate(sorted((root / "game").glob("part*.js")), start=1)
     for repair in repairs:
         if repair["part"] != number:
             continue
-        if repair["find"] in chunk:
-            assert chunk.count(repair["find"]) == 1
-            chunk = chunk.replace(repair["find"], repair["replace"])
+        if repair["type"] == "replace":
+            if repair["find"] in chunk:
+                assert chunk.count(repair["find"]) == 1
+                chunk = chunk.replace(repair["find"], repair["replace"])
+            else:
+                assert repair["replace"] in chunk, f"Unverified source in {path.name}"
+        elif repair["type"] == "repeat_line":
+            lines = chunk.splitlines(keepends=True)
+            matches = [i for i, line in enumerate(lines) if all(m in line for m in repair["markers"])]
+            assert len(matches) == 1, f"Unverified SVG in {path.name}"
+            lines[matches[0]] = repair["prefix"] + repair["unit"] * repair["count"] + repair["suffix"]
+            chunk = "".join(lines)
         else:
-            assert repair["replace"] in chunk, f"Unverified source in {path.name}"
+            raise ValueError(f"Unknown repair type: {repair['type']}")
     chunks.append(chunk)
 html = "".join(chunks)
 digest = hashlib.sha256(html.encode("utf-8")).hexdigest()
