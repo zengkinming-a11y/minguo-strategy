@@ -3,8 +3,19 @@
 <body style="margin:0;background:#10273e;color:#f0d48a;font-family:serif"><p id="loading" style="padding:24px">正在載入完整遊戲…若直接以 file:// 開啟，請先執行 build.py 還原單文件版。</p>
 <script>
 const files=["game/part01.js", "game/part02.js", "game/part03.js", "game/part04.js", "game/part05.js", "game/part06.js", "game/part07.js", "game/part08.js"];
-Promise.all(files.map(path=>fetch(path).then(r=>{if(!r.ok)throw new Error(path);return r.text()}))).then(parts=>{
- const html=parts.map(t=>JSON.parse(t.trim().slice('document.write('.length,-2))).join('');
+Promise.all([
+ ...files.map(path=>fetch(path).then(r=>{if(!r.ok)throw new Error(path);return r.text()})),
+ fetch('game/repairs.json').then(r=>{if(!r.ok)throw new Error('game/repairs.json');return r.json()})
+]).then(results=>{
+ const repairs=results.pop();
+ const html=results.map((t,i)=>{
+  let chunk=JSON.parse(t.trim().slice('document.write('.length,-2));
+  repairs.filter(r=>r.part===i+1).forEach(r=>{
+   if(chunk.includes(r.find)){if(chunk.split(r.find).length!==2)throw new Error('來源校驗失敗');chunk=chunk.replace(r.find,r.replace);}
+   else if(!chunk.includes(r.replace))throw new Error('第 '+(i+1)+' 段來源校驗失敗');
+  });
+  return chunk;
+ }).join('');
  document.open();document.write(html);document.close();
 }).catch(e=>{document.getElementById('loading').textContent='載入失敗：'+e.message+'。請執行 build.py 生成單文件版。';});
 </script></body></html>
