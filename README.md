@@ -19,7 +19,7 @@
 python3 build.py
 ```
 
-會產生 `minguo-strategy.html`，直接用 Safari、Chrome 或 Edge 打開即可離線遊玩。
+會產生 `minguo-strategy.html`，直接用 Safari、Chrome 或 Edge 打開即可離線遊玩。還原時會依 `game/repairs.json` 校驗分段文本及 SVG 重複坐標，並自動核對 SHA-256；不一致會停止，不會靜默產生損壞版本。
 
 v2.3 單文件 SHA-256：
 
@@ -42,7 +42,7 @@ v2.3 單文件 SHA-256：
 - 375×812 與 430×932：無橫向溢出、無控制台錯誤、無破圖。
 - 29 項功能回歸全數通過。
 - 1937、1940 各連續結算 12 個月：無負兵力、NaN 或控制台錯誤。
-- 分段來源經 `build.py` 還原後，與本地單文件逐字节一致。
+- 分段來源經 `build.py` 還原後，與本地單文件逐字節一致。
 
 ## 聲明
 
