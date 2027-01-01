@@ -11,8 +11,15 @@ Promise.all([
  const html=results.map((t,i)=>{
   let chunk=JSON.parse(t.trim().slice('document.write('.length,-2));
   repairs.filter(r=>r.part===i+1).forEach(r=>{
-   if(chunk.includes(r.find)){if(chunk.split(r.find).length!==2)throw new Error('來源校驗失敗');chunk=chunk.replace(r.find,r.replace);}
-   else if(!chunk.includes(r.replace))throw new Error('第 '+(i+1)+' 段來源校驗失敗');
+   if(r.type==='replace'){
+    if(chunk.includes(r.find)){if(chunk.split(r.find).length!==2)throw new Error('來源校驗失敗');chunk=chunk.replace(r.find,r.replace);}
+    else if(!chunk.includes(r.replace))throw new Error('第 '+(i+1)+' 段來源校驗失敗');
+   }else if(r.type==='repeat_line'){
+    const lines=chunk.split('\n'), matches=[];
+    lines.forEach((line,index)=>{if(r.markers.every(m=>line.includes(m)))matches.push(index)});
+    if(matches.length!==1)throw new Error('第 '+(i+1)+' 段 SVG 校驗失敗');
+    lines[matches[0]]=(r.prefix+r.unit.repeat(r.count)+r.suffix).replace(/\n$/,'');chunk=lines.join('\n');
+   }else throw new Error('未知修復類型');
   });
   return chunk;
  }).join('');
