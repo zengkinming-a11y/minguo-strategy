@@ -1,6 +1,27 @@
 # 回到民國做老蔣 · 烽火群英（同人復刻）
 
-手機優先的歷史題材策略遊戲，使用原生 HTML、CSS、JavaScript 與內聯 SVG，無框架、無建置依賴、無 AI 生成圖片。
+手機優先的歷史題材策略遊戲，使用原生 HTML、CSS、JavaScript 與內聯 SVG；無框架、無建置依賴、無 AI 生成圖片。
+
+*A mobile-first strategy game built with vanilla HTML, CSS, JavaScript and inline SVG.*
+
+## 快速開始
+
+### 離線單文件版
+
+1. 下載或 clone 本倉庫。
+2. 在倉庫根目錄執行：
+
+   ```bash
+   python3 build.py
+   ```
+
+3. 用 Safari、Chrome 或 Edge 打開產生的 `minguo-strategy.html`。
+
+構建腳本不需要第三方 Python 套件。它會依 `game/repairs.json` 校驗分段文本及 SVG 重複坐標，並核對 SHA-256；校驗不一致時會停止，不會靜默產生損壞版本。
+
+### HTTP／GitHub Pages 版
+
+`index.html` 是分段載入入口，需要透過 HTTP 開啟，不能直接雙擊使用。倉庫內的 `.github/workflows/pages.yml` 會把根目錄發布到 GitHub Pages。
 
 ## 目前版本：v2.3
 
@@ -11,15 +32,9 @@
 - `localStorage` 自動存檔及 `MG1-` 複製式存檔碼。
 - v2.3 優化資源名稱、觸控區域、卡片與彈窗層級、人物及戰鬥小字；不改地圖數據和戰鬥規則。
 
-## 還原單文件版
+## 還原原理
 
-本倉庫的 `game/part*.js` 是同一份完整 HTML 的分段文本，不是另一套程式，也沒有刪減內容。GitHub 連接器分段上傳後，可用以下命令無損還原：
-
-```bash
-python3 build.py
-```
-
-會產生 `minguo-strategy.html`，直接用 Safari、Chrome 或 Edge 打開即可離線遊玩。還原時會依 `game/repairs.json` 校驗分段文本及 SVG 重複坐標，並自動核對 SHA-256；不一致會停止，不會靜默產生損壞版本。
+本倉庫的 `game/part*.js` 是同一份完整 HTML 的分段文本，不是另一套程式，也沒有刪減內容。`build.py` 會按順序還原並驗證完整性。
 
 v2.3 單文件 SHA-256：
 
@@ -27,7 +42,18 @@ v2.3 單文件 SHA-256：
 2a4d001a8a128ba9298deffb5327eee14ffee98602f7fc04827d1dab601191c1
 ```
 
-`index.html` 是 HTTP／GitHub Pages 用的分段載入入口；直接雙擊 HTML 遊玩時，請使用 `build.py` 產生的單文件版。
+## 文件結構
+
+```text
+.
+├── index.html              # HTTP／GitHub Pages 載入入口
+├── build.py                # 單文件還原與 SHA-256 校驗
+├── game/
+│   ├── part01.js … part08.js
+│   └── repairs.json        # 分段來源與 SVG 修復規則
+└── .github/workflows/
+    └── pages.yml           # GitHub Pages 部署
+```
 
 ## 操作
 

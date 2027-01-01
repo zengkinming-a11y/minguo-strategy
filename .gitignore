@@ -1,0 +1,9 @@
+# Generated offline build
+minguo-strategy.html
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS metadata
+.DS_Store
